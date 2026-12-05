@@ -3,7 +3,7 @@ before it is handed to the language model."""
 import re
 from typing import NamedTuple
 
-EMAIL_TOKEN = "[EMAIL]"
+EMAIL_TOKEN = "[MAIL]"
 PHONE_TOKEN = "[PHONE]"
 
 _EMAIL = re.compile(r"[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+")
