@@ -1,0 +1,39 @@
+name: Governance Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Governance documents are present
+        run: |
+          for f in governance/risk-register.csv governance/ai-governance-policy.md; do
+            if [ ! -s "$f" ]; then
+              echo "::error::required file missing or empty: $f"
+              exit 1
+            fi
+            echo "found $f"
+          done
+
+      - name: PII protection tests
+        run: python -m pytest tests/test_privacy.py -v
+
+      - name: Human oversight tests
+        run: python -m pytest tests/test_human_review.py -v
+
+      - name: Audit logging tests
+        run: python -m pytest tests/test_audit_logging.py -v

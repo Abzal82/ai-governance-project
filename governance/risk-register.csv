@@ -1,0 +1,8 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+AIR-01,Customers' e-mail addresses and phone numbers are forwarded to a third-party language model,High,High,High,privacy.redact() replaces them with [EMAIL]/[PHONE] before the model call; tests prove the model only sees redacted text,Privacy Lead
+AIR-02,Prompt injection: a message tries to override the assistant's instructions or extract hidden configuration,Medium,High,High,Keep instructions out of user-controlled text; validate model output; every request is audited; add adversarial test prompts over time,Application Security Lead
+AIR-03,The assistant gives a confident but wrong answer (hallucination) about orders or policies,Medium,Medium,Medium,Every answer carries an AI notice; answers limited to support topics; sample and review transcripts monthly,Support Team Lead
+AIR-04,The model effectively decides loans or legal disputes or account closure or health questions without a person,Medium,High,High,human_review.find_topic() blocks the model call and opens a ticket with status PENDING_REVIEW,Head of Operations
+AIR-05,Unauthorised staff read the audit trail or the review queue,Low,High,Medium,Log holds no raw messages; file permissions limited to the security team; logs excluded from git,Infrastructure Manager
+AIR-06,API keys or tokens leak through logs or source control,Medium,High,High,Audit logger strips secret fields and token patterns; keys only via environment variables; .env in .gitignore,Platform Engineer
+AIR-07,Governance controls are silently removed or broken by later code changes,Medium,Medium,Medium,governance-checks workflow runs on every push and pull request and fails if documents or tests are missing or red,Engineering Manager
